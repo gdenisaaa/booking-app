@@ -1,9 +1,17 @@
 import type { Doctor } from "./types";
 
-export function DoctorCard({ doctor }: { doctor: Doctor }) {
+export function DoctorCard({
+  doctor,
+  isSelected,
+  onSelect,
+}: {
+  doctor: Doctor;
+  isSelected: boolean;
+  onSelect: () => void;
+}) {
   return (
-    <li>
-      {doctor.name} {doctor.specialties.join(", ")}
+    <li onClick={onSelect}>
+      {doctor.name} {doctor.specialties.join(", ")} {isSelected && "✓"}
     </li>
   );
 }
