@@ -1,7 +1,7 @@
 import type { Doctor, TimeSlot } from "./types";
 
 const doctors: Doctor[] = [
-  { name: "Oana", id: 1234, isAccepting: true, specialties: ["cardiology"] },
+  { name: "Oana", id: 1234, isAccepting: true, specialties: ["Cardiology"] },
   { name: "Marius", id: 12345, isAccepting: true, specialties: ["ORL"] },
 ];
 
