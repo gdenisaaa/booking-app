@@ -10,8 +10,16 @@ export function DoctorCard({
   onSelect: () => void;
 }) {
   return (
-    <li onClick={onSelect}>
-      {doctor.name} {doctor.specialties.join(", ")} {isSelected && "✓"}
+    <li
+      className={`cursor-pointer rounded-xl border-2 bg-white p-5 ${
+        isSelected ? "border-teal-700" : "border-slate-200"
+      }`}
+      onClick={onSelect}
+    >
+      <p className="text-lg font-semibold">
+        {doctor.name} {isSelected && "✓"}
+      </p>
+      <p className="text-sm text-slate-600">{doctor.specialties.join(", ")}</p>
     </li>
   );
 }

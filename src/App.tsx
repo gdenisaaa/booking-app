@@ -6,16 +6,20 @@ function App() {
   const doctors = getDoctors();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   return (
-    <ul>
-      {doctors.map((doctor) => (
-        <DoctorCard
-          key={doctor.id}
-          doctor={doctor}
-          isSelected={doctor.id === selectedId}
-          onSelect={() => setSelectedId(doctor.id)}
-        />
-      ))}
-    </ul>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <main className="mx-auto max-w-6xl px-6 py-10">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {doctors.map((doctor) => (
+            <DoctorCard
+              key={doctor.id}
+              doctor={doctor}
+              isSelected={doctor.id === selectedId}
+              onSelect={() => setSelectedId(doctor.id)}
+            />
+          ))}
+        </ul>
+      </main>
+    </div>
   );
 }
 
