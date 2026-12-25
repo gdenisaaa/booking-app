@@ -4,20 +4,26 @@ import { useState } from "react";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { SearchBar } from "./SearchBar";
-SearchBar;
+import { SpecialtyChips } from "./SpecialtyChips";
 
 function App() {
   const doctors = getDoctors();
 
   const [query, setQuery] = useState("");
-  const q = query.toLowerCase();
-  const visibleDoctors = doctors.filter(
-    (doctor) =>
-      doctor.name.toLowerCase().includes(q) ||
-      doctor.specialties.join(" ").toLowerCase().includes(q),
-  );
-
+  const [specialty, setSpecialty] = useState("All");
   const [selectedId, setSelectedId] = useState<number | null>(null);
+
+  const specialties = ["All", "Cardiology", "ORL"];
+
+  const q = query.toLowerCase();
+  const visibleDoctors = doctors.filter((doctor) => {
+    const matchesText =
+      doctor.name.toLowerCase().includes(q) ||
+      doctor.specialties.join(" ").toLowerCase().includes(q);
+    const matchesSpecialty =
+      specialty === "All" || doctor.specialties.includes(specialty);
+    return matchesText && matchesSpecialty;
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -25,6 +31,11 @@ function App() {
       <main className="mx-auto max-w-6xl px-6 py-10">
         <Hero />
         <SearchBar value={query} onChange={setQuery} />
+        <SpecialtyChips
+          options={specialties}
+          selected={specialty}
+          onSelect={setSpecialty}
+        />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleDoctors.map((doctor) => (
             <DoctorCard
