@@ -1,10 +1,11 @@
 import { DoctorCard } from "./DoctorCard";
-import { getDoctors } from "./api";
+import { getDoctors, getFreeSlots } from "./api";
 import { useState } from "react";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { SearchBar } from "./SearchBar";
 import { SpecialtyChips } from "./SpecialtyChips";
+import { BookingPanel } from "./BookingPanel";
 
 function App() {
   const doctors = getDoctors();
@@ -12,8 +13,12 @@ function App() {
   const [query, setQuery] = useState("");
   const [specialty, setSpecialty] = useState("All");
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedSlotId, setSelectedSlotId] = useState<number | null>(null);
 
   const specialties = ["All", "Cardiology", "ORL"];
+
+  const freeSlots = selectedId === null ? [] : getFreeSlots(selectedId);
+  const selectedDoctor = doctors.find((doctor) => doctor.id === selectedId);
 
   const q = query.toLowerCase();
   const visibleDoctors = doctors.filter((doctor) => {
@@ -42,7 +47,10 @@ function App() {
               key={doctor.id}
               doctor={doctor}
               isSelected={doctor.id === selectedId}
-              onSelect={() => setSelectedId(doctor.id)}
+              onSelect={() => {
+                setSelectedId(doctor.id);
+                setSelectedSlotId(null);
+              }}
             />
           ))}
         </ul>
@@ -50,6 +58,14 @@ function App() {
           <p className="text-slate-600">
             No doctors found. Try another name or specialty.
           </p>
+        )}
+        {selectedDoctor && (
+          <BookingPanel
+            doctor={selectedDoctor}
+            slots={freeSlots}
+            selectedSlotId={selectedSlotId}
+            onPickSlot={setSelectedSlotId}
+          />
         )}
       </main>
     </div>
