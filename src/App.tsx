@@ -1,11 +1,12 @@
 import { DoctorCard } from "./DoctorCard";
-import { getDoctors, getFreeSlots } from "./api";
+import { getDoctors, getFreeSlots, bookSlot } from "./api";
 import { useState } from "react";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { SearchBar } from "./SearchBar";
 import { SpecialtyChips } from "./SpecialtyChips";
 import { BookingPanel } from "./BookingPanel";
+import type { Appointment } from "./types";
 
 function App() {
   const doctors = getDoctors();
@@ -14,8 +15,32 @@ function App() {
   const [specialty, setSpecialty] = useState("All");
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [selectedSlotId, setSelectedSlotId] = useState<number | null>(null);
+  const [patientName, setPatientName] = useState("");
+  const [confirmed, setConfirmed] = useState<Appointment | null>(null);
+  const [bookingFailed, setBookingFailed] = useState(false);
 
-  const specialties = ["All", "Cardiology", "ORL"];
+  function handleConfirm() {
+    if (selectedSlotId === null) return;
+    const appointment = bookSlot(selectedSlotId, patientName);
+    if (appointment === null) {
+      setBookingFailed(true);
+      setConfirmed(null);
+    } else {
+      setConfirmed(appointment);
+      setBookingFailed(false);
+      setSelectedSlotId(null);
+      setPatientName("");
+    }
+  }
+
+  const specialties = [
+    "All",
+    "Cardiology",
+    "ORL",
+    "Pediatrics",
+    "Gynecology",
+    "Gastroenterology",
+  ];
 
   const freeSlots = selectedId === null ? [] : getFreeSlots(selectedId);
   const selectedDoctor = doctors.find((doctor) => doctor.id === selectedId);
@@ -65,7 +90,21 @@ function App() {
             slots={freeSlots}
             selectedSlotId={selectedSlotId}
             onPickSlot={setSelectedSlotId}
+            patientName={patientName}
+            onChangeName={setPatientName}
+            onConfirm={handleConfirm}
           />
+        )}
+        {confirmed && (
+          <p className="mt-4 rounded-lg bg-teal-50 p-4 font-semibold text-teal-900">
+            Booked! Thank you, {confirmed.patientName}. Your appointment number
+            is {confirmed.id}.
+          </p>
+        )}
+        {bookingFailed && (
+          <p className="mt-4 rounded-lg bg-red-50 p-4 font-semibold text-red-900">
+            Sorry, this time was just taken. Please pick another one.
+          </p>
         )}
       </main>
     </div>
