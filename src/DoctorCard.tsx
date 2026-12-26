@@ -1,4 +1,5 @@
 import type { Doctor } from "./types";
+import { getFreeSlots } from "./api";
 import {
   Apple,
   Baby,
@@ -27,6 +28,7 @@ export function DoctorCard({
   onSelect: () => void;
 }) {
   const Icon = specialtyIcons[doctor.specialties[0]] ?? Stethoscope;
+  const nextSlot = getFreeSlots(doctor.id)[0];
 
   return (
     <li
@@ -44,6 +46,11 @@ export function DoctorCard({
         </p>
         <p className="text-sm text-slate-600">
           {doctor.specialties.join(", ")}
+        </p>
+        <p className="mt-1 text-sm font-semibold text-teal-800">
+          {nextSlot
+            ? `Next free: ${nextSlot.startTime.slice(0, 10)} · ${nextSlot.startTime.slice(11, 16)}`
+            : "No free times"}
         </p>
       </div>
     </li>
