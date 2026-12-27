@@ -1,75 +1,60 @@
-# React + TypeScript + Vite
+# Doctors Nearby
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A doctor appointment booking app: find a doctor, pick a day and a free time, and book it.
 
-Currently, two official plugins are available:
+> Portfolio project. The doctors and times are sample data (no backend yet).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Search doctors by name or specialty, and filter with specialty chips
+- See a doctor's next free time on each card
+- Open a doctor to see free times by day, pick one and book it with your name
+- See all your appointments on the "My appointments" page
+- Separate pages with routes: `/`, `/doctors`, `/appointments`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+React, TypeScript, Vite, Tailwind CSS, React Router, lucide-react icons
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run it locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    git clone https://github.com/gdenisaaa/booking-app.git
+    cd booking-app
+    npm install
+    npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Then open http://localhost:5173
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## How it is built
 
-```
+All the data goes through one file, `api.ts`, which works like a data office: the
+screens ask it for doctors, free times and bookings, and never touch the lists
+directly. Right now it holds sample data, so when I add a backend, only that
+file has to change. In `App.tsx` the app remembers only what the user did (the
+search text, the chosen specialty, the chosen doctor and time). Everything else,
+like the filtered doctors, the free times and the next free time on each card,
+is calculated from that, so there is no second copy that can get out of sync.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## What I learned
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **State vs calculated.** I first thought the clicked doctor could be calculated.
+  The test that helped me: if I can work it out from other things, I calculate
+  it; if it comes from the user doing something, it is state.
+- **TypeScript checks the shape, not the meaning.** It caught wrong types and a
+  missing prop, but it did not catch a wrong `doctorId` in a slot or a typo in a
+  date. Linking things by id needs care.
+- **Check that data exists before using it.** `list[0]` can be `undefined`, and
+  `find` can return nothing, so I guard these cases (`&&`, `?.`, `??`).
+- **Small bugs that taught me things:** a selected doctor stayed marked after I
+  changed the filter (hidden is not the same as unselected), a click handler
+  was on the wrong element, and a booked time could stay picked on a day tab
+  that was hidden.
+- **Real tools aren't always smooth:** I spent time on a GitHub login problem that
+  came from the repository not being created yet.
+- I built this step by step: I wrote the rule in words first, then translated it
+  into code.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## What is next
 
-```
+- A Node.js backend and a PostgreSQL database instead of the sample data in `api.ts`
+- Prevent double booking in the database
