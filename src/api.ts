@@ -1,4 +1,9 @@
-import type { Doctor, TimeSlot, Appointment } from "./types";
+import type {
+  Doctor,
+  TimeSlot,
+  Appointment,
+  AppointmentDetails,
+} from "./types";
 
 const doctors: Doctor[] = [
   { name: "Oana", id: 1, isAccepting: true, specialties: ["Cardiology"] },
@@ -57,4 +62,17 @@ export function bookSlot(
   nextAppointmentId = nextAppointmentId + 1;
   appointments.push(appointment);
   return appointment;
+}
+
+export function getAppointmentDetails(): AppointmentDetails[] {
+  return appointments.map((appointment) => {
+    const slot = slots.find((s) => s.id === appointment.slotId);
+    const doctor = doctors.find((d) => d.id === slot?.doctorId);
+    return {
+      id: appointment.id,
+      patientName: appointment.patientName,
+      doctorName: doctor?.name ?? "Unknown doctor",
+      startTime: slot?.startTime ?? "",
+    };
+  });
 }

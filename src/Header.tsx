@@ -1,6 +1,13 @@
 import { Plus } from "lucide-react";
+import type { Page } from "./types";
 
-export function Header() {
+export function Header({
+  page,
+  onNavigate,
+}: {
+  page: Page;
+  onNavigate: (page: Page) => void;
+}) {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3">
@@ -11,18 +18,36 @@ export function Header() {
           Doctors Nearby
         </span>
         <nav className="flex grow gap-6">
-          <a
-            href="#"
-            className="inline-flex min-h-11 items-center font-semibold text-slate-900"
+          <button
+            onClick={() => onNavigate("about")}
+            className={`inline-flex min-h-11 cursor-pointer items-center ${
+              page === "about"
+                ? "font-semibold text-slate-900"
+                : "font-medium text-slate-600"
+            }`}
+          >
+            About
+          </button>
+          <button
+            onClick={() => onNavigate("find")}
+            className={`inline-flex min-h-11 cursor-pointer items-center ${
+              page === "find"
+                ? "font-semibold text-slate-900"
+                : "font-medium text-slate-600"
+            }`}
           >
             Find a doctor
-          </a>
-          <a
-            href="#"
-            className="inline-flex min-h-11 items-center font-medium text-slate-600"
+          </button>
+          <button
+            onClick={() => onNavigate("appointments")}
+            className={`inline-flex min-h-11 cursor-pointer items-center ${
+              page === "appointments"
+                ? "font-semibold text-slate-900"
+                : "font-medium text-slate-600"
+            }`}
           >
             My appointments
-          </a>
+          </button>
         </nav>
         <a
           href="#"

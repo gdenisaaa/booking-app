@@ -18,3 +18,12 @@ export interface Appointment {
   patientName: string;
   status: "confirmed" | "cancelled";
 }
+
+export interface AppointmentDetails {
+  id: number;
+  patientName: string;
+  doctorName: string;
+  startTime: string;
+}
+
+export type Page = "find" | "appointments" | "about";
