@@ -1,5 +1,6 @@
 <img width="1255" height="710" alt="Screenshot 2026-12-27 at 13 15 40" src="https://github.com/user-attachments/assets/ad6cfe6d-218c-42d4-963f-748ba20c8d10" />
 # Doctors Nearby
+**Live demo:** https://doctors-nearby.netlify.app/
 
 A doctor appointment booking app: find a doctor, pick a day and a free time, and book it.
 
