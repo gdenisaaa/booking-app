@@ -30,7 +30,7 @@ export function BookingPanel({
   const pickedIsShown = shownSlots.some((slot) => slot.id === selectedSlotId);
 
   return (
-    <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+    <section className="mt-2 rounded-xl border border-slate-200 bg-white p-6">
       <h2 className="text-xl font-semibold">Free times for {doctor.name}</h2>
       {slots.length === 0 ? (
         <p className="mt-3 text-slate-600">No free times right now.</p>
