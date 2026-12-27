@@ -1,5 +1,4 @@
 <img width="1255" height="710" alt="Screenshot 2026-12-27 at 13 15 40" src="https://github.com/user-attachments/assets/ad6cfe6d-218c-42d4-963f-748ba20c8d10" />
-<img width="766" height="604" alt="Screenshot 2026-12-27 at 13 15 29" src="https://github.com/user-attachments/assets/0c34bba4-8f8e-429c-8625-a5e294c667f7" />
 # Doctors Nearby
 
 A doctor appointment booking app: find a doctor, pick a day and a free time, and book it.
