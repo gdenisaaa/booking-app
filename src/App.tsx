@@ -6,14 +6,15 @@ import {
   getAppointmentDetails,
 } from "./api";
 import { useState } from "react";
+import { Route, Routes } from "react-router";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { SearchBar } from "./SearchBar";
 import { SpecialtyChips } from "./SpecialtyChips";
 import { BookingPanel } from "./BookingPanel";
-import { AboutPage } from "./AboutPage";
-import type { Appointment, Page } from "./types";
 import { AppointmentsPage } from "./AppointmentsPage";
+import { AboutPage } from "./AboutPage";
+import type { Appointment } from "./types";
 
 function App() {
   const doctors = getDoctors();
@@ -25,7 +26,6 @@ function App() {
   const [patientName, setPatientName] = useState("");
   const [confirmed, setConfirmed] = useState<Appointment | null>(null);
   const [bookingFailed, setBookingFailed] = useState(false);
-  const [page, setPage] = useState<Page>("find");
 
   function handleConfirm() {
     if (selectedSlotId === null) return;
@@ -66,63 +66,69 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Header page={page} onNavigate={setPage} />
+      <Header />
       <main className="mx-auto max-w-6xl px-6 py-10">
-        {page === "find" && (
-          <>
-            <Hero />
-            <SearchBar value={query} onChange={setQuery} />
-            <SpecialtyChips
-              options={specialties}
-              selected={specialty}
-              onSelect={setSpecialty}
-            />
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleDoctors.map((doctor) => (
-                <DoctorCard
-                  key={doctor.id}
-                  doctor={doctor}
-                  isSelected={doctor.id === selectedId}
-                  onSelect={() => {
-                    setSelectedId(doctor.id);
-                    setSelectedSlotId(null);
-                  }}
+        <Routes>
+          <Route path="/" element={<AboutPage />} />
+          <Route
+            path="/doctors"
+            element={
+              <>
+                <Hero />
+                <SearchBar value={query} onChange={setQuery} />
+                <SpecialtyChips
+                  options={specialties}
+                  selected={specialty}
+                  onSelect={setSpecialty}
                 />
-              ))}
-            </ul>
-            {visibleDoctors.length === 0 && (
-              <p className="text-slate-600">
-                No doctors found. Try another name or specialty.
-              </p>
-            )}
-            {selectedDoctor && (
-              <BookingPanel
-                doctor={selectedDoctor}
-                slots={freeSlots}
-                selectedSlotId={selectedSlotId}
-                onPickSlot={setSelectedSlotId}
-                patientName={patientName}
-                onChangeName={setPatientName}
-                onConfirm={handleConfirm}
-              />
-            )}
-            {confirmed && (
-              <p className="mt-4 rounded-lg bg-teal-50 p-4 font-semibold text-teal-900">
-                Booked! Thank you, {confirmed.patientName}. Your appointment
-                number is {confirmed.id}.
-              </p>
-            )}
-            {bookingFailed && (
-              <p className="mt-4 rounded-lg bg-red-50 p-4 font-semibold text-red-900">
-                Sorry, this time was just taken. Please pick another one.
-              </p>
-            )}
-          </>
-        )}
-        {page === "appointments" && (
-          <AppointmentsPage appointments={appointments} />
-        )}
-        {page === "about" && <AboutPage />}
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {visibleDoctors.map((doctor) => (
+                    <DoctorCard
+                      key={doctor.id}
+                      doctor={doctor}
+                      isSelected={doctor.id === selectedId}
+                      onSelect={() => {
+                        setSelectedId(doctor.id);
+                        setSelectedSlotId(null);
+                      }}
+                    />
+                  ))}
+                </ul>
+                {visibleDoctors.length === 0 && (
+                  <p className="text-slate-600">
+                    No doctors found. Try another name or specialty.
+                  </p>
+                )}
+                {selectedDoctor && (
+                  <BookingPanel
+                    doctor={selectedDoctor}
+                    slots={freeSlots}
+                    selectedSlotId={selectedSlotId}
+                    onPickSlot={setSelectedSlotId}
+                    patientName={patientName}
+                    onChangeName={setPatientName}
+                    onConfirm={handleConfirm}
+                  />
+                )}
+                {confirmed && (
+                  <p className="mt-4 rounded-lg bg-teal-50 p-4 font-semibold text-teal-900">
+                    Booked! Thank you, {confirmed.patientName}. Your appointment
+                    number is {confirmed.id}.
+                  </p>
+                )}
+                {bookingFailed && (
+                  <p className="mt-4 rounded-lg bg-red-50 p-4 font-semibold text-red-900">
+                    Sorry, this time was just taken. Please pick another one.
+                  </p>
+                )}
+              </>
+            }
+          />
+          <Route
+            path="/appointments"
+            element={<AppointmentsPage appointments={appointments} />}
+          />
+        </Routes>
       </main>
     </div>
   );

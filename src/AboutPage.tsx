@@ -1,4 +1,5 @@
 import { CalendarCheck, Hospital, Search } from "lucide-react";
+import { Link } from "react-router";
 
 export function AboutPage() {
   return (
@@ -32,6 +33,12 @@ export function AboutPage() {
             See all your appointments in one place
           </li>
         </ul>
+        <Link
+          to="/doctors"
+          className="mt-8 inline-flex min-h-12 items-center rounded-lg bg-teal-700 px-6 font-semibold text-white"
+        >
+          Book now
+        </Link>
       </div>
       <p className="mt-8 text-sm text-slate-500">
         This is a portfolio project built with React and TypeScript. The doctors

@@ -1,13 +1,13 @@
 import { Plus } from "lucide-react";
-import type { Page } from "./types";
+import { NavLink } from "react-router";
 
-export function Header({
-  page,
-  onNavigate,
-}: {
-  page: Page;
-  onNavigate: (page: Page) => void;
-}) {
+function linkClass({ isActive }: { isActive: boolean }) {
+  return `inline-flex min-h-11 items-center ${
+    isActive ? "font-semibold text-slate-900" : "font-medium text-slate-600"
+  }`;
+}
+
+export function Header() {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3">
@@ -18,36 +18,15 @@ export function Header({
           Doctors Nearby
         </span>
         <nav className="flex grow gap-6">
-          <button
-            onClick={() => onNavigate("about")}
-            className={`inline-flex min-h-11 cursor-pointer items-center ${
-              page === "about"
-                ? "font-semibold text-slate-900"
-                : "font-medium text-slate-600"
-            }`}
-          >
+          <NavLink to="/" end className={linkClass}>
             About
-          </button>
-          <button
-            onClick={() => onNavigate("find")}
-            className={`inline-flex min-h-11 cursor-pointer items-center ${
-              page === "find"
-                ? "font-semibold text-slate-900"
-                : "font-medium text-slate-600"
-            }`}
-          >
+          </NavLink>
+          <NavLink to="/doctors" className={linkClass}>
             Find a doctor
-          </button>
-          <button
-            onClick={() => onNavigate("appointments")}
-            className={`inline-flex min-h-11 cursor-pointer items-center ${
-              page === "appointments"
-                ? "font-semibold text-slate-900"
-                : "font-medium text-slate-600"
-            }`}
-          >
+          </NavLink>
+          <NavLink to="/appointments" className={linkClass}>
             My appointments
-          </button>
+          </NavLink>
         </nav>
         <a
           href="#"

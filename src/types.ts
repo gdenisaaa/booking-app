@@ -25,5 +25,3 @@ export interface AppointmentDetails {
   doctorName: string;
   startTime: string;
 }
-
-export type Page = "find" | "appointments" | "about";
