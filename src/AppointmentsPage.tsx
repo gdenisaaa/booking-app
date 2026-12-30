@@ -2,8 +2,10 @@ import type { AppointmentDetails } from "./types";
 
 export function AppointmentsPage({
   appointments,
+  onCancel,
 }: {
   appointments: AppointmentDetails[];
+  onCancel: (id: number) => void;
 }) {
   return (
     <section>
@@ -26,6 +28,12 @@ export function AppointmentsPage({
                 {appointment.startTime.slice(11, 16)} ·{" "}
                 {appointment.patientName}
               </p>
+              <button
+                onClick={() => onCancel(appointment.id)}
+                className="mt-3 min-h-11 cursor-pointer rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700"
+              >
+                Cancel appointment
+              </button>
             </li>
           ))}
         </ul>

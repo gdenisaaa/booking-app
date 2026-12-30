@@ -3,6 +3,7 @@ import {
   getDoctors,
   getFreeSlots,
   bookSlot,
+  cancelAppointment,
   getAppointmentDetails,
 } from "./api";
 import { Fragment, useState } from "react";
@@ -26,6 +27,7 @@ function App() {
   const [patientName, setPatientName] = useState("");
   const [confirmed, setConfirmed] = useState<Appointment | null>(null);
   const [bookingFailed, setBookingFailed] = useState(false);
+  const [appointments, setAppointments] = useState(getAppointmentDetails());
 
   function clearSelection() {
     setSelectedId(null);
@@ -45,7 +47,13 @@ function App() {
       setBookingFailed(false);
       setSelectedSlotId(null);
       setPatientName("");
+      setAppointments(getAppointmentDetails());
     }
+  }
+
+  function handleCancel(id: number) {
+    cancelAppointment(id);
+    setAppointments(getAppointmentDetails());
   }
 
   const specialties = [
@@ -58,7 +66,6 @@ function App() {
   ];
 
   const freeSlots = selectedId === null ? [] : getFreeSlots(selectedId);
-  const appointments = getAppointmentDetails();
 
   const q = query.toLowerCase();
   const visibleDoctors = doctors.filter((doctor) => {
@@ -145,7 +152,12 @@ function App() {
           />
           <Route
             path="/appointments"
-            element={<AppointmentsPage appointments={appointments} />}
+            element={
+              <AppointmentsPage
+                appointments={appointments}
+                onCancel={handleCancel}
+              />
+            }
           />
         </Routes>
       </main>

@@ -64,15 +64,30 @@ export function bookSlot(
   return appointment;
 }
 
+export function cancelAppointment(appointmentId: number): Appointment | null {
+  const appointment = appointments.find((a) => a.id === appointmentId);
+  if (appointment === undefined || appointment.status === "cancelled") {
+    return null;
+  }
+  appointment.status = "cancelled";
+  const slot = slots.find((s) => s.id === appointment.slotId);
+  if (slot !== undefined) {
+    slot.state = "free";
+  }
+  return appointment;
+}
+
 export function getAppointmentDetails(): AppointmentDetails[] {
-  return appointments.map((appointment) => {
-    const slot = slots.find((s) => s.id === appointment.slotId);
-    const doctor = doctors.find((d) => d.id === slot?.doctorId);
-    return {
-      id: appointment.id,
-      patientName: appointment.patientName,
-      doctorName: doctor?.name ?? "Unknown doctor",
-      startTime: slot?.startTime ?? "",
-    };
-  });
+  return appointments
+    .filter((a) => a.status === "confirmed")
+    .map((appointment) => {
+      const slot = slots.find((s) => s.id === appointment.slotId);
+      const doctor = doctors.find((d) => d.id === slot?.doctorId);
+      return {
+        id: appointment.id,
+        patientName: appointment.patientName,
+        doctorName: doctor?.name ?? "Unknown doctor",
+        startTime: slot?.startTime ?? "",
+      };
+    });
 }
