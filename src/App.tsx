@@ -15,7 +15,7 @@ import { SpecialtyChips } from "./SpecialtyChips";
 import { BookingPanel } from "./BookingPanel";
 import { AppointmentsPage } from "./AppointmentsPage";
 import { AboutPage } from "./AboutPage";
-import type { Appointment } from "./types";
+import { Toaster, toast } from "sonner";
 
 function App() {
   const doctors = getDoctors();
@@ -25,14 +25,12 @@ function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [selectedSlotId, setSelectedSlotId] = useState<number | null>(null);
   const [patientName, setPatientName] = useState("");
-  const [confirmed, setConfirmed] = useState<Appointment | null>(null);
   const [bookingFailed, setBookingFailed] = useState(false);
   const [appointments, setAppointments] = useState(getAppointmentDetails());
 
   function clearSelection() {
     setSelectedId(null);
     setSelectedSlotId(null);
-    setConfirmed(null);
     setBookingFailed(false);
   }
 
@@ -41,19 +39,24 @@ function App() {
     const appointment = bookSlot(selectedSlotId, patientName);
     if (appointment === null) {
       setBookingFailed(true);
-      setConfirmed(null);
     } else {
-      setConfirmed(appointment);
       setBookingFailed(false);
       setSelectedSlotId(null);
       setPatientName("");
       setAppointments(getAppointmentDetails());
+      toast.success("Your appointment was confirmed.");
     }
   }
 
   function handleCancel(id: number) {
-    cancelAppointment(id);
-    setAppointments(getAppointmentDetails());
+    const cancelled = cancelAppointment(id);
+
+    if (cancelled === null) {
+      toast.error("Something went wrong. Please try again.");
+    } else {
+      toast.success("Your appointment was cancelled.");
+      setAppointments(getAppointmentDetails());
+    }
   }
 
   const specialties = [
@@ -80,6 +83,7 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <Header />
+      <Toaster position="top-center" richColors />
       <main className="mx-auto max-w-6xl px-6 py-10">
         <Routes>
           <Route path="/" element={<AboutPage />} />
@@ -125,12 +129,6 @@ function App() {
                             onChangeName={setPatientName}
                             onConfirm={handleConfirm}
                           />
-                          {confirmed && (
-                            <p className="mt-4 rounded-lg bg-teal-50 p-4 font-semibold text-teal-900">
-                              Booked! Thank you, {confirmed.patientName}. Your
-                              appointment number is {confirmed.id}.
-                            </p>
-                          )}
                           {bookingFailed && (
                             <p className="mt-4 rounded-lg bg-red-50 p-4 font-semibold text-red-900">
                               Sorry, this time was just taken. Please pick
