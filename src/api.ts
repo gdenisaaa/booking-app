@@ -14,21 +14,21 @@ const doctors: Doctor[] = [
 ];
 
 const slots: TimeSlot[] = [
-  { id: 1, doctorId: 1, startTime: "2026-12-28T10:30", state: "free" },
-  { id: 2, doctorId: 1, startTime: "2026-12-28T14:30", state: "taken" },
-  { id: 3, doctorId: 1, startTime: "2026-12-29T09:00", state: "free" },
-  { id: 4, doctorId: 1, startTime: "2026-12-29T11:30", state: "free" },
-  { id: 5, doctorId: 2, startTime: "2026-12-28T16:30", state: "free" },
-  { id: 6, doctorId: 2, startTime: "2026-12-29T10:00", state: "free" },
-  { id: 7, doctorId: 2, startTime: "2026-12-30T15:00", state: "taken" },
-  { id: 8, doctorId: 3, startTime: "2026-12-28T09:30", state: "free" },
-  { id: 9, doctorId: 3, startTime: "2026-12-29T13:00", state: "free" },
-  { id: 10, doctorId: 3, startTime: "2026-12-30T09:30", state: "free" },
-  { id: 11, doctorId: 4, startTime: "2026-12-28T12:00", state: "free" },
-  { id: 12, doctorId: 4, startTime: "2026-12-30T16:00", state: "free" },
-  { id: 13, doctorId: 5, startTime: "2026-12-29T08:30", state: "free" },
-  { id: 14, doctorId: 5, startTime: "2026-12-29T09:30", state: "taken" },
-  { id: 15, doctorId: 5, startTime: "2026-12-31T10:30", state: "free" },
+  { id: 1, doctorId: 1, startTime: "2027-02-01T10:30", state: "free" },
+  { id: 2, doctorId: 1, startTime: "2027-02-01T14:30", state: "taken" },
+  { id: 3, doctorId: 1, startTime: "2027-02-02T09:00", state: "free" },
+  { id: 4, doctorId: 1, startTime: "2027-02-02T11:30", state: "free" },
+  { id: 5, doctorId: 2, startTime: "2027-02-01T16:30", state: "free" },
+  { id: 6, doctorId: 2, startTime: "2027-02-02T10:00", state: "free" },
+  { id: 7, doctorId: 2, startTime: "2027-02-03T15:00", state: "taken" },
+  { id: 8, doctorId: 3, startTime: "2027-02-01T09:30", state: "free" },
+  { id: 9, doctorId: 3, startTime: "2027-02-02T13:00", state: "free" },
+  { id: 10, doctorId: 3, startTime: "2027-02-03T09:30", state: "free" },
+  { id: 11, doctorId: 4, startTime: "2027-02-01T12:00", state: "free" },
+  { id: 12, doctorId: 4, startTime: "2027-02-03T16:00", state: "free" },
+  { id: 13, doctorId: 5, startTime: "2027-02-02T08:30", state: "free" },
+  { id: 14, doctorId: 5, startTime: "2027-02-02T09:30", state: "taken" },
+  { id: 15, doctorId: 5, startTime: "2027-02-04T10:30", state: "free" },
 ];
 
 export function getDoctors(): Doctor[] {
