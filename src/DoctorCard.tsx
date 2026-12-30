@@ -29,6 +29,7 @@ export function DoctorCard({
 }) {
   const Icon = specialtyIcons[doctor.specialties[0]] ?? Stethoscope;
   const nextSlot = getFreeSlots(doctor.id)[0];
+  const freeCount = getFreeSlots(doctor.id).length;
 
   return (
     <li
@@ -52,6 +53,11 @@ export function DoctorCard({
             ? `Next free: ${nextSlot.startTime.slice(0, 10)} · ${nextSlot.startTime.slice(11, 16)}`
             : "No free times"}
         </p>
+        {freeCount > 0 && (
+          <p className="text-sm text-slate-600">
+            {freeCount} free {freeCount === 1 ? "time" : "times"}
+          </p>
+        )}
       </div>
     </li>
   );
