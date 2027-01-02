@@ -4,6 +4,7 @@ import {
   Apple,
   Baby,
   Ear,
+  Heart,
   HeartPulse,
   Stethoscope,
   Venus,
@@ -22,10 +23,14 @@ export function DoctorCard({
   doctor,
   isSelected,
   onSelect,
+  isFavorite,
+  onToggleFav,
 }: {
   doctor: Doctor;
   isSelected: boolean;
   onSelect: () => void;
+  isFavorite: boolean;
+  onToggleFav: () => void;
 }) {
   const Icon = specialtyIcons[doctor.specialties[0]] ?? Stethoscope;
   const nextSlot = getFreeSlots(doctor.id)[0];
@@ -59,6 +64,22 @@ export function DoctorCard({
           </p>
         )}
       </div>
+      <button
+        type="button"
+        aria-label={`Favourite ${doctor.name}`}
+        aria-pressed={isFavorite}
+        className="ml-auto flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center self-start rounded-full text-teal-700 hover:bg-teal-100"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggleFav();
+        }}
+      >
+        <Heart
+          size={22}
+          fill={isFavorite ? "currentColor" : "none"}
+          aria-hidden="true"
+        />
+      </button>
     </li>
   );
 }

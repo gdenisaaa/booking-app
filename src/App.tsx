@@ -15,6 +15,7 @@ import { SpecialtyChips } from "./SpecialtyChips";
 import { BookingPanel } from "./BookingPanel";
 import { AppointmentsPage } from "./AppointmentsPage";
 import { AboutPage } from "./AboutPage";
+import { FavoritesPage } from "./FavoritesPage";
 import { Toaster, toast } from "sonner";
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
   const [patientName, setPatientName] = useState("");
   const [bookingFailed, setBookingFailed] = useState(false);
   const [appointments, setAppointments] = useState(getAppointmentDetails());
+  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
 
   function clearSelection() {
     setSelectedId(null);
@@ -59,6 +61,15 @@ function App() {
     }
   }
 
+  function handleToggleFav(id: number) {
+    const isFav = favoriteIds.includes(id);
+    if (isFav) {
+      setFavoriteIds(favoriteIds.filter((favId) => favId !== id));
+    } else {
+      setFavoriteIds([...favoriteIds, id]);
+    }
+  }
+
   const specialties = [
     "All",
     "Cardiology",
@@ -79,10 +90,12 @@ function App() {
       specialty === "All" || doctor.specialties.includes(specialty);
     return matchesText && matchesSpecialty;
   });
-
+  const favoriteDoctors = doctors.filter((doctor) =>
+    favoriteIds.includes(doctor.id),
+  );
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Header />
+      <Header favoriteCount={favoriteIds.length} />
       <Toaster position="top-center" richColors />
       <main className="mx-auto max-w-6xl px-6 py-10">
         <Routes>
@@ -117,6 +130,8 @@ function App() {
                           clearSelection();
                           setSelectedId(doctor.id);
                         }}
+                        isFavorite={favoriteIds.includes(doctor.id)}
+                        onToggleFav={() => handleToggleFav(doctor.id)}
                       />
                       {doctor.id === selectedId && (
                         <li className="col-span-full">
@@ -154,6 +169,15 @@ function App() {
               <AppointmentsPage
                 appointments={appointments}
                 onCancel={handleCancel}
+              />
+            }
+          />
+          <Route
+            path="/favourites"
+            element={
+              <FavoritesPage
+                doctors={favoriteDoctors}
+                onRemove={handleToggleFav}
               />
             }
           />

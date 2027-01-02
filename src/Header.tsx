@@ -7,7 +7,7 @@ function linkClass({ isActive }: { isActive: boolean }) {
   }`;
 }
 
-export function Header() {
+export function Header({ favoriteCount }: { favoriteCount: number }) {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-3">
@@ -26,6 +26,9 @@ export function Header() {
           </NavLink>
           <NavLink to="/appointments" className={linkClass}>
             My appointments
+          </NavLink>
+          <NavLink to="/favourites" className={linkClass}>
+            Favourites ({favoriteCount})
           </NavLink>
         </nav>
         <a
